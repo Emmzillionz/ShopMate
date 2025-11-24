@@ -28,9 +28,10 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final pageController = PageController();
+
     final style = AppTextStyle();
     return Scaffold(
+
       backgroundColor: color.kBackgroundColor,
       body: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [
@@ -50,14 +51,14 @@ class _HomeScreenState extends State<HomeScreen>
           // Tab Categories
           TabCategories(tabController: _tabController, style: style),
 
-          const SliverToBoxAdapter(child: SizedBox(height: 50)) // Space Gap
+          const SliverToBoxAdapter(child: SizedBox(height: 25)) // Space Gap
         ],
 
         body: TabBarView(
           controller: _tabController,
           children: [
             // First tab: All Items Tab
-            MyAllTabView(pageController: pageController, style: style),
+            MyAllTabView( style: style),
 
             // Other tabs
             const Center(child: Icon(Icons.directions_transit)),

@@ -1,7 +1,7 @@
 import 'package:appmate/Screens/Home/home.dart';
 import 'package:flutter/material.dart';
 
-class AuthModel extends ChangeNotifier {
+class AuthProvider extends ChangeNotifier {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();

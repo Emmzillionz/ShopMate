@@ -1,6 +1,9 @@
+import 'package:appmate/Models/auth_model.dart';
 import 'package:buttons_tabbar/buttons_tabbar.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import '../../Components/icon_box.dart';
 import '../../Components/my_search_bar.dart';
 import '../../Constants/app_text.dart';
@@ -16,30 +19,57 @@ class FirstSliverAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+    final displayName = user?.displayName; // this is the stored name
+
+
     return SliverAppBar(
         elevation: 0,
         backgroundColor: color.kBackgroundColor,
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const IconBox(
-              icon: Icons.account_circle_outlined,
-            ),
-            Column(
+        title: Consumer<AuthModel>(
+          builder: (context, provider, child) {
+            final name = provider.nameController.text.trim();
+            return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Hello Alex",
-                  style: style.kTextGrey,
+                const IconBox(
+                  icon: Icons.account_circle_outlined,
                 ),
-                const SizedBox(height: 5),
-                Text(
-                  "Good Morning!",
-                  style: style.kTextLarge,
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.start,
+                  alignment: WrapAlignment.spaceBetween,
+                  direction: Axis.vertical,
+                  verticalDirection: VerticalDirection.down,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.sizeOf(context).width/3,
+                       child: FutureBuilder<DocumentSnapshot>(
+                         future: FirebaseFirestore.instance.collection('users')
+                             .doc(FirebaseAuth.instance.currentUser!.uid)
+                             .get(),
+                         builder: (context, snapshot) {
+                           if (!snapshot.hasData) return const CircularProgressIndicator();
+                           final data = snapshot.data!.data() as Map<String, dynamic>;
+                           return Text("Welcome, ${data['name']}");
+                         },
+                       ),
+
+                      //Text(
+                      //   "Hello ${FirebaseAuth.instance.currentUser?.displayName ?? 'User'}",maxLines: 1,textAlign: TextAlign.start,
+                      //   overflow: TextOverflow.clip,
+                      //   style: style.kTextGrey.copyWith(),
+                      // ),
+                    ),
+                    const SizedBox(height: 0),
+                    Text(
+                      "Good Morning!",
+                      style: style.kTextLarge,
+                    ),
+                  ],
                 ),
               ],
-            ),
-          ],
+            );
+          },
         ),
         actions: const [
           IconBox(
@@ -76,6 +106,7 @@ class SecondSliverAppBar extends StatelessWidget {
   }
 }
 
+// Categories and See ALL Text
 SliverToBoxAdapter buildCatAndSeeAll(AppTextStyle style) {
   return SliverToBoxAdapter(
     child: Padding(
@@ -97,7 +128,6 @@ SliverToBoxAdapter buildCatAndSeeAll(AppTextStyle style) {
   );
 }
 
-
 // Tab Categories
 class TabCategories extends StatelessWidget {
   const TabCategories({
@@ -111,7 +141,9 @@ class TabCategories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverAppBar(pinned: true,title: DefaultTabController(
+    return SliverAppBar(
+      pinned: true,
+      title: DefaultTabController(
         length: 6,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -141,9 +173,10 @@ class TabCategories extends StatelessWidget {
             ),
           ],
         ),
-      ),backgroundColor: color.kBackgroundColor,elevation: 1,collapsedHeight: 60,
+      ),
+      backgroundColor: color.kBackgroundColor,
+      elevation: 1,
+      collapsedHeight: 60,
     );
   }
 }
-
-

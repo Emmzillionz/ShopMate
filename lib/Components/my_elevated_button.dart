@@ -21,7 +21,7 @@ class MyElevatedButton extends StatelessWidget {
                 colors: [color.kSecondaryColor, color.kPrimaryColor],
                 end: Alignment.bottomRight,begin: Alignment.topLeft)),
         height: 50,
-        width: double.infinity,
+        width: MediaQuery.sizeOf(context).width,
         margin: const EdgeInsets.symmetric(horizontal: 30),
         child: Center(
           child: Text(

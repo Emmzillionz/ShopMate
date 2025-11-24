@@ -1,8 +1,11 @@
+import 'package:appmate/Components/my_appbar_items.dart';
 import 'package:appmate/Components/my_elevated_button.dart';
 import 'package:appmate/Components/my_textfield.dart';
 import 'package:appmate/Constants/app_text.dart';
+import 'package:appmate/Models/auth_model.dart';
 import 'package:appmate/Screens/Auth/sign_up.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../Home/home.dart';
 
@@ -11,6 +14,7 @@ class Login extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final value = context.watch<AuthModel>();
     final style = AppTextStyle();
     final sH = MediaQuery.sizeOf(context).height;
     final sW = MediaQuery.sizeOf(context).width;
@@ -69,11 +73,35 @@ class Login extends StatelessWidget {
                       style: style.kTitleLarge,
                     ),
                     const SizedBox(height: 35),
-                    const MyTextfield(labelText: "Email"),
+                    MyTextfield(
+                      onSubmitted: (_) {
+                        FocusScope.of(context).requestFocus(value.textField2);
+                      },
+                      controller: value.emailController,
+                      focus: value.textField1,
+                      labelText: "Email",
+                      textCapitalization: TextCapitalization.none,
+                    ),
                     const SizedBox(height: 30),
-                    const MyTextfield(
+                    MyTextfield(
+                      obscureText: value.obscureText,
+                      focus: value.textField2,
+                      onSubmitted: (_) {
+                        FocusScope.of(context).unfocus();
+                      },
                       labelText: "Password",
-                      suffixIcon: Icon(Icons.visibility_off),
+                      controller: value.passwordController,
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          value.obscureText
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                        ),
+                        onPressed: () {
+                          value.passwordVis();
+                        },
+                      ),
+                      textCapitalization: TextCapitalization.sentences,
                     ),
                     const SizedBox(height: 10),
                     Align(
@@ -81,15 +109,17 @@ class Login extends StatelessWidget {
                       child: Text("Forgot Password?", style: style.kTextMedium),
                     ),
                     const SizedBox(height: 20),
-                    MyElevatedButton(
-                      text: "Continue",
-                      onTap: () => Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
-                        ),
-                      ),
-                    ),
+                    value.isLoading
+                        ? Center(
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                  color: color.kSecondaryColor),
+                            ))
+                        : MyElevatedButton(
+                            text: "Continue",
+                            onTap: () {
+                              value.login(context);
+                            }),
                     const SizedBox(height: 15),
                     const Align(alignment: Alignment.center, child: Text("OR")),
                     const SizedBox(height: 10),

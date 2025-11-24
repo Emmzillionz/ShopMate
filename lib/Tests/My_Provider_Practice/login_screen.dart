@@ -13,7 +13,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Consumer<AuthModel>(
+      body: Consumer<AuthProvider>(
         builder: (context, value, child) => Column(
           children: [
             SizedBox(

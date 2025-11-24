@@ -34,6 +34,12 @@ class AppTextStyle {
     fontWeight: FontWeight.w500,
   );
 
+  final TextStyle kTextSmall = GoogleFonts.roboto(
+    color: color.kPrimaryColor,
+    fontSize: 10,
+    fontWeight: FontWeight.w600,
+  );
+
   final TextStyle kTextGrey = GoogleFonts.roboto(
     color: Colors.grey,
     fontSize: 18,

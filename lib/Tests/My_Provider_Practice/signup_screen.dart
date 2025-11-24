@@ -11,7 +11,7 @@ class SignupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Sign Up")),
-      body: Consumer<AuthModel>(
+      body: Consumer<AuthProvider>(
         builder: (context, auth, child) {
           return Padding(
             padding: const EdgeInsets.all(16.0),

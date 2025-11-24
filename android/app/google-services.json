@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "503295681546",
+    "project_id": "shopmate081",
+    "storage_bucket": "shopmate081.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:503295681546:android:1f0b981753ddf4c0452bf3",
+        "android_client_info": {
+          "package_name": "com.example.appmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXhNHHyHFPgthCnkPGwNxPu4Ma68mv2g4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

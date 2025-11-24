@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:appmate/Components/my_carousel.dart';
 import 'package:flutter/material.dart';
 import '../Constants/app_text.dart';
@@ -14,5 +16,4 @@ class CarouselModel extends ChangeNotifier {
   ];
 
   get carousel => _carouselImage;
-
 }
